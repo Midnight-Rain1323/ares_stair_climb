@@ -1,0 +1,36 @@
+# Parameters for ares_stair_climb (upper-platform / L2 climb, right side near).
+# All lengths in metres, angles in radians, time in seconds.
+# 本文件是运行时参数的唯一事实来源；fsm.py 的 FsmParams 默认值须与本文件
+# 保持一致（单测 test_params_match_yaml 校验），改动请两边同步。
+#
+# 使用前提：机器人已通过 ramp_red 停到黄色中转台 transfer_red（0.6 m），
+# 车头朝西（yaw = pi）。控制器随后进入 L1，侧向爬上中央灰色 L2 平台（0.9 m）。
+
+ares_stair_climb:
+  ros__parameters:
+    # ---- Entry: yellow transfer -> L1 -> L2 approach lane ----
+    entry_x: -2.30            # 穿过 L1 西侧围墙缺口后的世界 x
+    entry_y: -1.05            # 过缺口时的世界 y（与斜坡停车点一致）
+    lane_y: 0.0               # L2 西面接近通道的世界 y
+    entry_yaw: 3.141592653589793    # 斜坡结束时的车头朝向（西）
+    approach_yaw: 1.5707963267948966  # 对准 L2 西面：车头朝北，右侧朝东
+    waypoint_tol: 0.05        # m; 进入航点容差
+    yaw_tol: 0.08             # rad; 对准容差
+    entry_speed: 0.25         # m/s; 进入段速度
+    rotate_speed: 0.8         # rad/s; 原地对准转速
+
+    # ---- Approach, lift and lateral climb ----
+    bt08m_approach_threshold: 0.12   # m; 右侧 BT08M 触发距离
+    climb_speed: 0.10         # m/s; 抬升后的横移速度
+    step4_speed: 0.05         # m/s; 收右腿时向台阶的蠕动速度
+    final_margin: 0.10        # m; 左光电门触发后额外前进距离
+
+    # ---- Leg geometry for the L2 step (0.30 m above L1) ----
+    lift_height: 0.34         # 底盘抬升量, m（升降腿行程上限 0.36）
+    step_height: 0.36        # 轮子目标高度 = 台阶 0.30 m + 0.06 m 离地余量
+    leg_tol: 0.025            # 腿到位容差, m（覆盖伺服下垂）
+    leg_rate: 0.05            # 腿指令限速, m/s
+
+    # ---- Safety ----
+    max_tilt: 0.50            # |roll| 或 |pitch| 超过即中止, rad
+    move_timeout: 30.0        # 传感器驱动移动的超时, s（仿真时间）
